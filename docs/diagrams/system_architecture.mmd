@@ -1,0 +1,48 @@
+flowchart LR
+    subgraph Input["1. Traffic & Evidence Inputs"]
+        PCAP["Offline PCAP Files<br/>(Lab / CTU-13 / MTA)"]
+        ZEEKLOG["Zeek Logs<br/>(conn, dns, http)"]
+        RULES["Suricata & Sigma Rules<br/>(soc_detections.rules)"]
+    end
+
+    subgraph Ingestion["2. Ingestion & Rule Layer"]
+        ING["PcapAndZeekIngestor<br/>(Python Parser / Zeek CLI)"]
+        SUR["SuricataAndSigmaRuleEngine<br/>(Suricata CLI / Offline Matcher)"]
+    end
+
+    subgraph FeaturesML["3. Feature Engineering & ML Threat Consultant"]
+        FEAT["NetworkFeatureExtractor<br/>(Intervals, Bytes, Lexical DNS)"]
+        BEAC["BeaconingDetector<br/>(RandomForest + Interval CV)"]
+        DGA["DGADetector<br/>(RandomForest + Entropy)"]
+        EXFIL["ExfiltrationDetector<br/>(IsolationForest + Z-Score)"]
+        SHAP["SHAP TreeExplainer<br/>(Top Feature Attribution)"]
+    end
+
+    subgraph Intelligence["4. Threat Intelligence & AI Layer"]
+        MITRE["MitreMapper<br/>(100% ATT&CK Coverage)"]
+        COMP["DetectionComparison<br/>(ML vs. Rule Metrics)"]
+        OLLAMA["OllamaConsultant (Localhost)<br/>(Stored Prompts + Fallback)"]
+        HUMAN["Human Analyst Validation<br/>(Approve / Edit / Reject)"]
+    end
+
+    subgraph Outputs["5. SOC Outputs & Presentation"]
+        IOC["IOC List<br/>(iocs.csv / iocs.json)"]
+        RPT["Threat Detection Report<br/>(threat_report.md / .json)"]
+        UI["CLI & Optional Streamlit UI"]
+    end
+
+    PCAP --> ING
+    ZEEKLOG --> ING
+    PCAP --> SUR
+    RULES --> SUR
+    ING --> FEAT
+    ING --> SUR
+    FEAT --> BEAC & DGA & EXFIL
+    BEAC & DGA & EXFIL --> SHAP
+    SHAP --> MITRE
+    SUR --> MITRE
+    MITRE --> COMP
+    COMP --> OLLAMA
+    OLLAMA --> HUMAN
+    HUMAN --> IOC & RPT
+    RPT --> UI

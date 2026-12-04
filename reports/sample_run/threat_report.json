@@ -1,0 +1,730 @@
+{
+  "report_id": "7d8cf289",
+  "generated_at": "2026-12-04T21:34:16.055518+00:00",
+  "input_file": "pcaps/samples/mixed_soc_scenarios.pcap",
+  "processing_seconds": 0.2621,
+  "protocol_summary": {
+    "HTTP": 19,
+    "DNS": 7,
+    "SMB": 2,
+    "TLS": 1,
+    "SSH": 2,
+    "RDP": 1,
+    "TCP": 33
+  },
+  "findings": [
+    {
+      "finding_id": "ML-BEACON-1",
+      "title": "ML Threat Consultant: C2 Beaconing Detected (10.0.10.20 -> 10.0.10.2)",
+      "category": "c2_beaconing",
+      "severity": "critical",
+      "source": "ml_beaconing",
+      "risk_score": 100.0,
+      "src_ip": "10.0.10.20",
+      "dst_ip": "10.0.10.2",
+      "domain": "",
+      "dst_port": 53,
+      "protocol": "DNS",
+      "evidence": {
+        "callback_count": 5,
+        "mean_interval_sec": 3.734,
+        "cv_interval": 0.1573
+      },
+      "top_features": [
+        {
+          "feature_name": "mad_interval",
+          "value": 0.3956,
+          "contribution": 0.2032
+        },
+        {
+          "feature_name": "cv_interval",
+          "value": 0.1573,
+          "contribution": 0.1825
+        },
+        {
+          "feature_name": "size_cv",
+          "value": 0.061,
+          "contribution": 0.1794
+        },
+        {
+          "feature_name": "callback_count",
+          "value": 5.0,
+          "contribution": -0.0127
+        }
+      ],
+      "mitre": [
+        {
+          "tactic": "Command and Control",
+          "technique_id": "T1071.001",
+          "technique_name": "Application Layer Protocol: Web Protocols",
+          "reference_url": "https://attack.mitre.org/techniques/T1071/001/"
+        }
+      ],
+      "rule_id": "",
+      "validation_status": "PENDING_HUMAN_VALIDATION"
+    },
+    {
+      "finding_id": "ML-BEACON-2",
+      "title": "ML Threat Consultant: C2 Beaconing Detected (10.0.10.42 -> 198.51.100.77)",
+      "category": "c2_beaconing",
+      "severity": "critical",
+      "source": "ml_beaconing",
+      "risk_score": 100.0,
+      "src_ip": "10.0.10.42",
+      "dst_ip": "198.51.100.77",
+      "domain": "",
+      "dst_port": 80,
+      "protocol": "HTTP",
+      "evidence": {
+        "callback_count": 12,
+        "mean_interval_sec": 9.991,
+        "cv_interval": 0.0268
+      },
+      "top_features": [
+        {
+          "feature_name": "mad_interval",
+          "value": 0.1951,
+          "contribution": 0.2032
+        },
+        {
+          "feature_name": "cv_interval",
+          "value": 0.0268,
+          "contribution": 0.1825
+        },
+        {
+          "feature_name": "size_cv",
+          "value": 0.0,
+          "contribution": 0.1794
+        },
+        {
+          "feature_name": "callback_count",
+          "value": 12.0,
+          "contribution": -0.0127
+        }
+      ],
+      "mitre": [
+        {
+          "tactic": "Command and Control",
+          "technique_id": "T1071.001",
+          "technique_name": "Application Layer Protocol: Web Protocols",
+          "reference_url": "https://attack.mitre.org/techniques/T1071/001/"
+        }
+      ],
+      "rule_id": "",
+      "validation_status": "PENDING_HUMAN_VALIDATION"
+    },
+    {
+      "finding_id": "ML-BEACON-3",
+      "title": "ML Threat Consultant: C2 Beaconing Detected (10.0.10.42 -> 203.0.113.88)",
+      "category": "c2_beaconing",
+      "severity": "critical",
+      "source": "ml_beaconing",
+      "risk_score": 100.0,
+      "src_ip": "10.0.10.42",
+      "dst_ip": "203.0.113.88",
+      "domain": "",
+      "dst_port": 4444,
+      "protocol": "TCP",
+      "evidence": {
+        "callback_count": 12,
+        "mean_interval_sec": 0.2,
+        "cv_interval": 0.0
+      },
+      "top_features": [
+        {
+          "feature_name": "mad_interval",
+          "value": 0.0,
+          "contribution": 0.2032
+        },
+        {
+          "feature_name": "cv_interval",
+          "value": 0.0,
+          "contribution": 0.1825
+        },
+        {
+          "feature_name": "size_cv",
+          "value": 0.0,
+          "contribution": 0.1794
+        },
+        {
+          "feature_name": "callback_count",
+          "value": 12.0,
+          "contribution": -0.0127
+        }
+      ],
+      "mitre": [
+        {
+          "tactic": "Command and Control",
+          "technique_id": "T1071.001",
+          "technique_name": "Application Layer Protocol: Web Protocols",
+          "reference_url": "https://attack.mitre.org/techniques/T1071/001/"
+        }
+      ],
+      "rule_id": "",
+      "validation_status": "PENDING_HUMAN_VALIDATION"
+    },
+    {
+      "finding_id": "ML-DNS-5",
+      "title": "ML Threat Consultant: DGA Domain Detected (xk9q7m2p8v4z1n6r.xyz)",
+      "category": "dga_domain",
+      "severity": "critical",
+      "source": "ml_dga",
+      "risk_score": 100.0,
+      "src_ip": "10.0.10.42",
+      "dst_ip": "10.0.10.2",
+      "domain": "xk9q7m2p8v4z1n6r.xyz",
+      "dst_port": 53,
+      "protocol": "DNS",
+      "evidence": {
+        "qtype": "A",
+        "shannon_entropy": 4.0,
+        "label_length": 16
+      },
+      "top_features": [
+        {
+          "feature_name": "digit_ratio",
+          "value": 0.4375,
+          "contribution": 0.178
+        },
+        {
+          "feature_name": "label_length",
+          "value": 16.0,
+          "contribution": 0.1723
+        },
+        {
+          "feature_name": "shannon_entropy",
+          "value": 4.0,
+          "contribution": 0.0884
+        },
+        {
+          "feature_name": "vowel_ratio",
+          "value": 0.0,
+          "contribution": 0.0595
+        }
+      ],
+      "mitre": [
+        {
+          "tactic": "Command and Control",
+          "technique_id": "T1568.002",
+          "technique_name": "Dynamic Resolution: Domain Generation Algorithms",
+          "reference_url": "https://attack.mitre.org/techniques/T1568/002/"
+        }
+      ],
+      "rule_id": "",
+      "validation_status": "PENDING_HUMAN_VALIDATION"
+    },
+    {
+      "finding_id": "ML-DNS-6",
+      "title": "ML Threat Consultant: DNS Tunneling Detected (a9f8c7d6e5b4a3f2e1d0c9b8a7f6e5d4.tunnel.badcorp.cc)",
+      "category": "dns_tunneling",
+      "severity": "critical",
+      "source": "ml_dga",
+      "risk_score": 98.0,
+      "src_ip": "10.0.10.42",
+      "dst_ip": "10.0.10.2",
+      "domain": "a9f8c7d6e5b4a3f2e1d0c9b8a7f6e5d4.tunnel.badcorp.cc",
+      "dst_port": 53,
+      "protocol": "DNS",
+      "evidence": {
+        "qtype": "TXT",
+        "shannon_entropy": 3.9056,
+        "label_length": 32
+      },
+      "top_features": [
+        {
+          "feature_name": "label_length",
+          "value": 32.0,
+          "contribution": 0.1815
+        },
+        {
+          "feature_name": "digit_ratio",
+          "value": 0.3556,
+          "contribution": 0.1594
+        },
+        {
+          "feature_name": "shannon_entropy",
+          "value": 3.9056,
+          "contribution": 0.0864
+        },
+        {
+          "feature_name": "vowel_ratio",
+          "value": 0.2222,
+          "contribution": 0.0381
+        }
+      ],
+      "mitre": [
+        {
+          "tactic": "Command and Control",
+          "technique_id": "T1071.004",
+          "technique_name": "Application Layer Protocol: DNS",
+          "reference_url": "https://attack.mitre.org/techniques/T1071/004/"
+        }
+      ],
+      "rule_id": "",
+      "validation_status": "PENDING_HUMAN_VALIDATION"
+    },
+    {
+      "finding_id": "RULE-WEBSHELL-1",
+      "title": "SOC-WEBSHELL Possible Web Shell Command Execution Parameter",
+      "category": "web_shell",
+      "severity": "critical",
+      "source": "rule_suricata",
+      "risk_score": 94.0,
+      "src_ip": "198.51.100.77",
+      "dst_ip": "10.0.10.50",
+      "domain": "10.0.10.50",
+      "dst_port": 80,
+      "protocol": "HTTP",
+      "evidence": {
+        "method": "GET",
+        "uri": "/uploads/shell.php?cmd=whoami",
+        "user_agent": "curl/8.0"
+      },
+      "top_features": [],
+      "mitre": [
+        {
+          "tactic": "Persistence",
+          "technique_id": "T1505.003",
+          "technique_name": "Server Software Component: Web Shell",
+          "reference_url": "https://attack.mitre.org/techniques/T1505/003/"
+        }
+      ],
+      "rule_id": "SID:9000006",
+      "validation_status": "PENDING_HUMAN_VALIDATION"
+    },
+    {
+      "finding_id": "RULE-EXFIL-10.0.10.42-203.0.113.88",
+      "title": "SOC-EXFIL High-Volume Outbound TCP Transfer",
+      "category": "data_exfiltration",
+      "severity": "critical",
+      "source": "rule_suricata",
+      "risk_score": 91.0,
+      "src_ip": "10.0.10.42",
+      "dst_ip": "203.0.113.88",
+      "domain": "",
+      "dst_port": null,
+      "protocol": "TCP",
+      "evidence": {
+        "outbound_bytes": 612000
+      },
+      "top_features": [],
+      "mitre": [
+        {
+          "tactic": "Exfiltration",
+          "technique_id": "T1041",
+          "technique_name": "Exfiltration Over C2 Channel",
+          "reference_url": "https://attack.mitre.org/techniques/T1041/"
+        },
+        {
+          "tactic": "Exfiltration",
+          "technique_id": "T1048",
+          "technique_name": "Exfiltration Over Alternative Protocol",
+          "reference_url": "https://attack.mitre.org/techniques/T1048/"
+        }
+      ],
+      "rule_id": "SID:9000005",
+      "validation_status": "PENDING_HUMAN_VALIDATION"
+    },
+    {
+      "finding_id": "RULE-DNSTUN-2",
+      "title": "SOC-DNS Possible DNS Tunneling Excessive Subdomain Length",
+      "category": "dns_tunneling",
+      "severity": "high",
+      "source": "rule_suricata",
+      "risk_score": 88.0,
+      "src_ip": "10.0.10.42",
+      "dst_ip": "10.0.10.2",
+      "domain": "a9f8c7d6e5b4a3f2e1d0c9b8a7f6e5d4.tunnel.badcorp.cc",
+      "dst_port": 53,
+      "protocol": "DNS",
+      "evidence": {
+        "qtype": "TXT",
+        "label_length": 32
+      },
+      "top_features": [],
+      "mitre": [
+        {
+          "tactic": "Command and Control",
+          "technique_id": "T1071.004",
+          "technique_name": "Application Layer Protocol: DNS",
+          "reference_url": "https://attack.mitre.org/techniques/T1071/004/"
+        }
+      ],
+      "rule_id": "SID:9000003",
+      "validation_status": "PENDING_HUMAN_VALIDATION"
+    },
+    {
+      "finding_id": "RULE-SCAN-10.0.10.99",
+      "title": "SOC-SCAN Possible Nmap SYN Port Scan Detected",
+      "category": "nmap_scan",
+      "severity": "high",
+      "source": "rule_suricata",
+      "risk_score": 86.0,
+      "src_ip": "10.0.10.99",
+      "dst_ip": "10.0.10.50",
+      "domain": "",
+      "dst_port": null,
+      "protocol": "TCP",
+      "evidence": {
+        "distinct_ports_probed": 22,
+        "sample_ports": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      },
+      "top_features": [],
+      "mitre": [
+        {
+          "tactic": "Reconnaissance",
+          "technique_id": "T1595",
+          "technique_name": "Active Scanning",
+          "reference_url": "https://attack.mitre.org/techniques/T1595/"
+        },
+        {
+          "tactic": "Discovery",
+          "technique_id": "T1046",
+          "technique_name": "Network Service Discovery",
+          "reference_url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      ],
+      "rule_id": "SID:9000001",
+      "validation_status": "PENDING_HUMAN_VALIDATION"
+    },
+    {
+      "finding_id": "RULE-C2URI-10.0.10.42-198.51.100.77",
+      "title": "SOC-C2 Suspicious HTTP C2 Beaconing Callback URI",
+      "category": "c2_beaconing",
+      "severity": "high",
+      "source": "rule_suricata",
+      "risk_score": 84.0,
+      "src_ip": "10.0.10.42",
+      "dst_ip": "198.51.100.77",
+      "domain": "",
+      "dst_port": 80,
+      "protocol": "HTTP",
+      "evidence": {
+        "beacon_uri_hits": 12
+      },
+      "top_features": [],
+      "mitre": [
+        {
+          "tactic": "Command and Control",
+          "technique_id": "T1071.001",
+          "technique_name": "Application Layer Protocol: Web Protocols",
+          "reference_url": "https://attack.mitre.org/techniques/T1071/001/"
+        }
+      ],
+      "rule_id": "SID:9000002",
+      "validation_status": "PENDING_HUMAN_VALIDATION"
+    },
+    {
+      "finding_id": "RULE-DGA-1",
+      "title": "SOC-DGA High-Entropy or DGA Domain Pattern Detected",
+      "category": "dga_domain",
+      "severity": "high",
+      "source": "rule_sigma",
+      "risk_score": 83.0,
+      "src_ip": "10.0.10.42",
+      "dst_ip": "10.0.10.2",
+      "domain": "xk9q7m2p8v4z1n6r.xyz",
+      "dst_port": 53,
+      "protocol": "DNS",
+      "evidence": {
+        "entropy": 4.0
+      },
+      "top_features": [],
+      "mitre": [
+        {
+          "tactic": "Command and Control",
+          "technique_id": "T1568.002",
+          "technique_name": "Dynamic Resolution: Domain Generation Algorithms",
+          "reference_url": "https://attack.mitre.org/techniques/T1568/002/"
+        }
+      ],
+      "rule_id": "SIGMA-DGA-003",
+      "validation_status": "PENDING_HUMAN_VALIDATION"
+    },
+    {
+      "finding_id": "ML-EXFIL-9",
+      "title": "ML Threat Consultant: Anomalous Outbound Exfiltration (10.0.10.42 -> 203.0.113.88)",
+      "category": "data_exfiltration",
+      "severity": "high",
+      "source": "ml_exfiltration",
+      "risk_score": 77.23,
+      "src_ip": "10.0.10.42",
+      "dst_ip": "203.0.113.88",
+      "domain": "",
+      "dst_port": null,
+      "protocol": "TCP",
+      "evidence": {
+        "orig_bytes": 612000,
+        "outbound_ratio": 1.0,
+        "flow_count": 12
+      },
+      "top_features": [
+        {
+          "feature_name": "orig_bytes",
+          "value": 612000.0,
+          "contribution": 45.7347
+        },
+        {
+          "feature_name": "bytes_per_flow",
+          "value": 51000.0,
+          "contribution": 7.5069
+        },
+        {
+          "feature_name": "outbound_ratio",
+          "value": 1.0,
+          "contribution": 3.6648
+        },
+        {
+          "feature_name": "is_external_dst",
+          "value": 1.0,
+          "contribution": 0.8336
+        }
+      ],
+      "mitre": [
+        {
+          "tactic": "Exfiltration",
+          "technique_id": "T1041",
+          "technique_name": "Exfiltration Over C2 Channel",
+          "reference_url": "https://attack.mitre.org/techniques/T1041/"
+        },
+        {
+          "tactic": "Exfiltration",
+          "technique_id": "T1048",
+          "technique_name": "Exfiltration Over Alternative Protocol",
+          "reference_url": "https://attack.mitre.org/techniques/T1048/"
+        }
+      ],
+      "rule_id": "",
+      "validation_status": "PENDING_HUMAN_VALIDATION"
+    },
+    {
+      "finding_id": "RULE-SMB-1",
+      "title": "SOC-SMB Internal SMB Share Enumeration (IPC$)",
+      "category": "smb_discovery",
+      "severity": "medium",
+      "source": "rule_suricata",
+      "risk_score": 72.0,
+      "src_ip": "10.0.10.42",
+      "dst_ip": "10.0.10.50",
+      "domain": "",
+      "dst_port": 445,
+      "protocol": "SMB",
+      "evidence": {
+        "share_marker": "IPC$"
+      },
+      "top_features": [],
+      "mitre": [
+        {
+          "tactic": "Discovery",
+          "technique_id": "T1135",
+          "technique_name": "Network Share Discovery",
+          "reference_url": "https://attack.mitre.org/techniques/T1135/"
+        }
+      ],
+      "rule_id": "SID:9000007",
+      "validation_status": "PENDING_HUMAN_VALIDATION"
+    },
+    {
+      "finding_id": "ML-BEACON-0",
+      "title": "ML Threat Consultant: C2 Beaconing Detected (10.0.10.20 -> 151.101.1.69)",
+      "category": "c2_beaconing",
+      "severity": "high",
+      "source": "ml_beaconing",
+      "risk_score": 67.5,
+      "src_ip": "10.0.10.20",
+      "dst_ip": "151.101.1.69",
+      "domain": "",
+      "dst_port": 80,
+      "protocol": "HTTP",
+      "evidence": {
+        "callback_count": 6,
+        "mean_interval_sec": 5.0143,
+        "cv_interval": 0.5628
+      },
+      "top_features": [
+        {
+          "feature_name": "mad_interval",
+          "value": 2.6285,
+          "contribution": 0.2032
+        },
+        {
+          "feature_name": "size_cv",
+          "value": 0.0,
+          "contribution": 0.1794
+        },
+        {
+          "feature_name": "cv_interval",
+          "value": 0.5628,
+          "contribution": -0.1388
+        },
+        {
+          "feature_name": "callback_count",
+          "value": 6.0,
+          "contribution": -0.0165
+        }
+      ],
+      "mitre": [
+        {
+          "tactic": "Command and Control",
+          "technique_id": "T1071.001",
+          "technique_name": "Application Layer Protocol: Web Protocols",
+          "reference_url": "https://attack.mitre.org/techniques/T1071/001/"
+        }
+      ],
+      "rule_id": "",
+      "validation_status": "PENDING_HUMAN_VALIDATION"
+    }
+  ],
+  "iocs": [
+    {
+      "indicator": "10.0.10.20",
+      "ioc_type": "ip",
+      "threat_category": "c2_beaconing",
+      "risk_score": 100.0,
+      "source": "ml_beaconing",
+      "context": "Source host in ML Threat Consultant: C2 Beaconing Detected (10.0.10.20 -> 10.0.10.2)"
+    },
+    {
+      "indicator": "198.51.100.77",
+      "ioc_type": "ip",
+      "threat_category": "c2_beaconing",
+      "risk_score": 100.0,
+      "source": "ml_beaconing",
+      "context": "Destination IP in ML Threat Consultant: C2 Beaconing Detected (10.0.10.42 -> 198.51.100.77)"
+    },
+    {
+      "indicator": "10.0.10.42",
+      "ioc_type": "ip",
+      "threat_category": "c2_beaconing",
+      "risk_score": 100.0,
+      "source": "ml_beaconing",
+      "context": "Source host in ML Threat Consultant: C2 Beaconing Detected (10.0.10.42 -> 198.51.100.77)"
+    },
+    {
+      "indicator": "203.0.113.88",
+      "ioc_type": "ip",
+      "threat_category": "c2_beaconing",
+      "risk_score": 100.0,
+      "source": "ml_beaconing",
+      "context": "Destination IP in ML Threat Consultant: C2 Beaconing Detected (10.0.10.42 -> 203.0.113.88)"
+    },
+    {
+      "indicator": "4444",
+      "ioc_type": "port",
+      "threat_category": "c2_beaconing",
+      "risk_score": 100.0,
+      "source": "ml_beaconing",
+      "context": "Port observed in ML Threat Consultant: C2 Beaconing Detected (10.0.10.42 -> 203.0.113.88)"
+    },
+    {
+      "indicator": "xk9q7m2p8v4z1n6r.xyz",
+      "ioc_type": "domain",
+      "threat_category": "dga_domain",
+      "risk_score": 100.0,
+      "source": "ml_dga",
+      "context": "Suspicious domain in ML Threat Consultant: DGA Domain Detected (xk9q7m2p8v4z1n6r.xyz)"
+    },
+    {
+      "indicator": "a9f8c7d6e5b4a3f2e1d0c9b8a7f6e5d4.tunnel.badcorp.cc",
+      "ioc_type": "domain",
+      "threat_category": "dns_tunneling",
+      "risk_score": 98.0,
+      "source": "ml_dga",
+      "context": "Suspicious domain in ML Threat Consultant: DNS Tunneling Detected (a9f8c7d6e5b4a3f2e1d0c9b8a7f6e5d4.tunnel.badcorp.cc)"
+    },
+    {
+      "indicator": "10.0.10.50",
+      "ioc_type": "domain",
+      "threat_category": "web_shell",
+      "risk_score": 94.0,
+      "source": "rule_suricata",
+      "context": "Suspicious domain in SOC-WEBSHELL Possible Web Shell Command Execution Parameter"
+    },
+    {
+      "indicator": "/uploads/shell.php?cmd=whoami",
+      "ioc_type": "url",
+      "threat_category": "web_shell",
+      "risk_score": 94.0,
+      "source": "rule_suricata",
+      "context": "Suspicious HTTP URI in SOC-WEBSHELL Possible Web Shell Command Execution Parameter"
+    },
+    {
+      "indicator": "10.0.10.99",
+      "ioc_type": "ip",
+      "threat_category": "nmap_scan",
+      "risk_score": 86.0,
+      "source": "rule_suricata",
+      "context": "Source host in SOC-SCAN Possible Nmap SYN Port Scan Detected"
+    },
+    {
+      "indicator": "445",
+      "ioc_type": "port",
+      "threat_category": "smb_discovery",
+      "risk_score": 72.0,
+      "source": "rule_suricata",
+      "context": "Port observed in SOC-SMB Internal SMB Share Enumeration (IPC$)"
+    },
+    {
+      "indicator": "151.101.1.69",
+      "ioc_type": "ip",
+      "threat_category": "c2_beaconing",
+      "risk_score": 67.5,
+      "source": "ml_beaconing",
+      "context": "Destination IP in ML Threat Consultant: C2 Beaconing Detected (10.0.10.20 -> 151.101.1.69)"
+    }
+  ],
+  "ai_summaries": [
+    {
+      "summary_id": "AI-5b569a",
+      "prompt_name": "incident_triage_v1",
+      "model_name": "llama3.2:3b (offline-template)",
+      "content": "### [PENDING HUMAN VALIDATION] Analyst Triage Summary\n**Executive Overview:** Detected 14 security findings across MITRE ATT&CK tactics: Command and Control, Discovery, Exfiltration, Persistence, Reconnaissance. Highest observed risk score is 100.0/100.\n\n**Top Verified Findings:**\n- **ML Threat Consultant: C2 Beaconing Detected (10.0.10.20 -> 10.0.10.2)** (Score: 100.0, Severity: CRITICAL) | Key drivers: mad_interval=0.3956, cv_interval=0.1573\n- **ML Threat Consultant: C2 Beaconing Detected (10.0.10.42 -> 198.51.100.77)** (Score: 100.0, Severity: CRITICAL) | Key drivers: mad_interval=0.1951, cv_interval=0.0268\n- **ML Threat Consultant: C2 Beaconing Detected (10.0.10.42 -> 203.0.113.88)** (Score: 100.0, Severity: CRITICAL) | Key drivers: mad_interval=0.0, cv_interval=0.0\n- **ML Threat Consultant: DGA Domain Detected (xk9q7m2p8v4z1n6r.xyz)** (Score: 100.0, Severity: CRITICAL) | Key drivers: digit_ratio=0.4375, label_length=16.0\n- **ML Threat Consultant: DNS Tunneling Detected (a9f8c7d6e5b4a3f2e1d0c9b8a7f6e5d4.tunnel.badcorp.cc)** (Score: 98.0, Severity: CRITICAL) | Key drivers: label_length=32.0, digit_ratio=0.3556\n- **SOC-WEBSHELL Possible Web Shell Command Execution Parameter** (Score: 94.0, Severity: CRITICAL)\n\n**Recommended Actions:** Isolate affected internal hosts, block confirmed C2/exfiltration indicators at perimeter firewall, and verify Suricata rules in blocking mode.",
+      "used_fallback": true,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "analyst_name": "",
+      "analyst_notes": "",
+      "validated_at": ""
+    },
+    {
+      "summary_id": "AI-a819e0",
+      "prompt_name": "ioc_actionability_v1",
+      "model_name": "llama3.2:3b (offline-template)",
+      "content": "### [PENDING HUMAN VALIDATION] IOC Actionability Brief\n**Block Immediately (Risk >= 85):**\n- `10.0.10.20` (IocType.IP) \u2014 ThreatCategory.C2_BEACONING\n- `198.51.100.77` (IocType.IP) \u2014 ThreatCategory.C2_BEACONING\n- `10.0.10.42` (IocType.IP) \u2014 ThreatCategory.C2_BEACONING\n- `203.0.113.88` (IocType.IP) \u2014 ThreatCategory.C2_BEACONING\n- `4444` (IocType.PORT) \u2014 ThreatCategory.C2_BEACONING\n- `xk9q7m2p8v4z1n6r.xyz` (IocType.DOMAIN) \u2014 ThreatCategory.DGA_DOMAIN\n- `a9f8c7d6e5b4a3f2e1d0c9b8a7f6e5d4.tunnel.badcorp.cc` (IocType.DOMAIN) \u2014 ThreatCategory.DNS_TUNNELING\n- `10.0.10.50` (IocType.DOMAIN) \u2014 ThreatCategory.WEB_SHELL\n- `/uploads/shell.php?cmd=whoami` (IocType.URL) \u2014 ThreatCategory.WEB_SHELL\n- `10.0.10.99` (IocType.IP) \u2014 ThreatCategory.NMAP_SCAN\n\n**Hunt & Monitor (Risk < 85):**\n- `445` (IocType.PORT) \u2014 ThreatCategory.SMB_DISCOVERY\n- `151.101.1.69` (IocType.IP) \u2014 ThreatCategory.C2_BEACONING",
+      "used_fallback": true,
+      "validation_status": "PENDING_HUMAN_VALIDATION",
+      "analyst_name": "",
+      "analyst_notes": "",
+      "validated_at": ""
+    }
+  ],
+  "comparison": {
+    "ml_finding_count": 7,
+    "rule_finding_count": 7,
+    "overlap_categories": [
+      "c2_beaconing",
+      "data_exfiltration",
+      "dga_domain",
+      "dns_tunneling"
+    ],
+    "ml_only_categories": [],
+    "rule_only_categories": [
+      "nmap_scan",
+      "smb_discovery",
+      "web_shell"
+    ],
+    "ml_metrics": null,
+    "rule_metrics": null
+  },
+  "warnings": []
+}

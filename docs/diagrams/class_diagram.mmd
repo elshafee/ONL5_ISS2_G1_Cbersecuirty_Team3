@@ -1,0 +1,70 @@
+classDiagram
+    class TrafficIngestorPort {
+        <<interface>>
+        +ingest(source_path: Path) RawTrafficBundle
+    }
+    class RuleEnginePort {
+        <<interface>>
+        +detect(traffic: RawTrafficBundle, source_path: Path) list~AlertFinding~
+    }
+    class FeatureExtractorPort {
+        <<interface>>
+        +extract(traffic: RawTrafficBundle) dict
+    }
+    class ThreatModelPort {
+        <<interface>>
+        +predict_and_explain(features: dict) list~AlertFinding~
+    }
+    class LlmConsultantPort {
+        <<interface>>
+        +summarize_findings(findings, iocs) list~AiSummary~
+    }
+    class ReportExporterPort {
+        <<interface>>
+        +export(report: ThreatReport, out_dir: Path) dict
+    }
+
+    class SocAnalysisPipeline {
+        -ingestor: TrafficIngestorPort
+        -rule_engine: RuleEnginePort
+        -feature_extractor: FeatureExtractorPort
+        -threat_model: ThreatModelPort
+        -llm_consultant: LlmConsultantPort
+        -exporter: ReportExporterPort
+        +run(source_path: Path, out_dir: Path) ThreatReport
+    }
+
+    class PcapAndZeekIngestor
+    class SuricataAndSigmaRuleEngine
+    class NetworkFeatureExtractor
+    class MlThreatConsultant {
+        +beaconing: BeaconingDetector
+        +dga: DGADetector
+        +exfiltration: ExfiltrationDetector
+    }
+    class OllamaConsultant
+    class FileReportExporter
+
+    class ThreatReport {
+        +report_id: str
+        +processing_seconds: float
+        +findings: list~AlertFinding~
+        +iocs: list~IocItem~
+        +ai_summaries: list~AiSummary~
+        +comparison: DetectionComparison
+    }
+
+    TrafficIngestorPort <|.. PcapAndZeekIngestor
+    RuleEnginePort <|.. SuricataAndSigmaRuleEngine
+    FeatureExtractorPort <|.. NetworkFeatureExtractor
+    ThreatModelPort <|.. MlThreatConsultant
+    LlmConsultantPort <|.. OllamaConsultant
+    ReportExporterPort <|.. FileReportExporter
+
+    SocAnalysisPipeline --> TrafficIngestorPort
+    SocAnalysisPipeline --> RuleEnginePort
+    SocAnalysisPipeline --> FeatureExtractorPort
+    SocAnalysisPipeline --> ThreatModelPort
+    SocAnalysisPipeline --> LlmConsultantPort
+    SocAnalysisPipeline --> ReportExporterPort
+    SocAnalysisPipeline ..> ThreatReport : creates

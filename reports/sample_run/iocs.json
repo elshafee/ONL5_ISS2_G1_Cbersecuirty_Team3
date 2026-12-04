@@ -1,0 +1,98 @@
+[
+  {
+    "indicator": "10.0.10.20",
+    "ioc_type": "ip",
+    "threat_category": "c2_beaconing",
+    "risk_score": 100.0,
+    "source": "ml_beaconing",
+    "context": "Source host in ML Threat Consultant: C2 Beaconing Detected (10.0.10.20 -> 10.0.10.2)"
+  },
+  {
+    "indicator": "198.51.100.77",
+    "ioc_type": "ip",
+    "threat_category": "c2_beaconing",
+    "risk_score": 100.0,
+    "source": "ml_beaconing",
+    "context": "Destination IP in ML Threat Consultant: C2 Beaconing Detected (10.0.10.42 -> 198.51.100.77)"
+  },
+  {
+    "indicator": "10.0.10.42",
+    "ioc_type": "ip",
+    "threat_category": "c2_beaconing",
+    "risk_score": 100.0,
+    "source": "ml_beaconing",
+    "context": "Source host in ML Threat Consultant: C2 Beaconing Detected (10.0.10.42 -> 198.51.100.77)"
+  },
+  {
+    "indicator": "203.0.113.88",
+    "ioc_type": "ip",
+    "threat_category": "c2_beaconing",
+    "risk_score": 100.0,
+    "source": "ml_beaconing",
+    "context": "Destination IP in ML Threat Consultant: C2 Beaconing Detected (10.0.10.42 -> 203.0.113.88)"
+  },
+  {
+    "indicator": "4444",
+    "ioc_type": "port",
+    "threat_category": "c2_beaconing",
+    "risk_score": 100.0,
+    "source": "ml_beaconing",
+    "context": "Port observed in ML Threat Consultant: C2 Beaconing Detected (10.0.10.42 -> 203.0.113.88)"
+  },
+  {
+    "indicator": "xk9q7m2p8v4z1n6r.xyz",
+    "ioc_type": "domain",
+    "threat_category": "dga_domain",
+    "risk_score": 100.0,
+    "source": "ml_dga",
+    "context": "Suspicious domain in ML Threat Consultant: DGA Domain Detected (xk9q7m2p8v4z1n6r.xyz)"
+  },
+  {
+    "indicator": "a9f8c7d6e5b4a3f2e1d0c9b8a7f6e5d4.tunnel.badcorp.cc",
+    "ioc_type": "domain",
+    "threat_category": "dns_tunneling",
+    "risk_score": 98.0,
+    "source": "ml_dga",
+    "context": "Suspicious domain in ML Threat Consultant: DNS Tunneling Detected (a9f8c7d6e5b4a3f2e1d0c9b8a7f6e5d4.tunnel.badcorp.cc)"
+  },
+  {
+    "indicator": "10.0.10.50",
+    "ioc_type": "domain",
+    "threat_category": "web_shell",
+    "risk_score": 94.0,
+    "source": "rule_suricata",
+    "context": "Suspicious domain in SOC-WEBSHELL Possible Web Shell Command Execution Parameter"
+  },
+  {
+    "indicator": "/uploads/shell.php?cmd=whoami",
+    "ioc_type": "url",
+    "threat_category": "web_shell",
+    "risk_score": 94.0,
+    "source": "rule_suricata",
+    "context": "Suspicious HTTP URI in SOC-WEBSHELL Possible Web Shell Command Execution Parameter"
+  },
+  {
+    "indicator": "10.0.10.99",
+    "ioc_type": "ip",
+    "threat_category": "nmap_scan",
+    "risk_score": 86.0,
+    "source": "rule_suricata",
+    "context": "Source host in SOC-SCAN Possible Nmap SYN Port Scan Detected"
+  },
+  {
+    "indicator": "445",
+    "ioc_type": "port",
+    "threat_category": "smb_discovery",
+    "risk_score": 72.0,
+    "source": "rule_suricata",
+    "context": "Port observed in SOC-SMB Internal SMB Share Enumeration (IPC$)"
+  },
+  {
+    "indicator": "151.101.1.69",
+    "ioc_type": "ip",
+    "threat_category": "c2_beaconing",
+    "risk_score": 67.5,
+    "source": "ml_beaconing",
+    "context": "Destination IP in ML Threat Consultant: C2 Beaconing Detected (10.0.10.20 -> 151.101.1.69)"
+  }
+]

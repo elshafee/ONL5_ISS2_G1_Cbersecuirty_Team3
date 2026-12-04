@@ -1,0 +1,13 @@
+indicator,ioc_type,threat_category,risk_score,source,context
+10.0.10.20,ip,c2_beaconing,100.0,ml_beaconing,Source host in ML Threat Consultant: C2 Beaconing Detected (10.0.10.20 -> 10.0.10.2)
+198.51.100.77,ip,c2_beaconing,100.0,ml_beaconing,Destination IP in ML Threat Consultant: C2 Beaconing Detected (10.0.10.42 -> 198.51.100.77)
+10.0.10.42,ip,c2_beaconing,100.0,ml_beaconing,Source host in ML Threat Consultant: C2 Beaconing Detected (10.0.10.42 -> 198.51.100.77)
+203.0.113.88,ip,c2_beaconing,100.0,ml_beaconing,Destination IP in ML Threat Consultant: C2 Beaconing Detected (10.0.10.42 -> 203.0.113.88)
+4444,port,c2_beaconing,100.0,ml_beaconing,Port observed in ML Threat Consultant: C2 Beaconing Detected (10.0.10.42 -> 203.0.113.88)
+xk9q7m2p8v4z1n6r.xyz,domain,dga_domain,100.0,ml_dga,Suspicious domain in ML Threat Consultant: DGA Domain Detected (xk9q7m2p8v4z1n6r.xyz)
+a9f8c7d6e5b4a3f2e1d0c9b8a7f6e5d4.tunnel.badcorp.cc,domain,dns_tunneling,98.0,ml_dga,Suspicious domain in ML Threat Consultant: DNS Tunneling Detected (a9f8c7d6e5b4a3f2e1d0c9b8a7f6e5d4.tunnel.badcorp.cc)
+10.0.10.50,domain,web_shell,94.0,rule_suricata,Suspicious domain in SOC-WEBSHELL Possible Web Shell Command Execution Parameter
+/uploads/shell.php?cmd=whoami,url,web_shell,94.0,rule_suricata,Suspicious HTTP URI in SOC-WEBSHELL Possible Web Shell Command Execution Parameter
+10.0.10.99,ip,nmap_scan,86.0,rule_suricata,Source host in SOC-SCAN Possible Nmap SYN Port Scan Detected
+445,port,smb_discovery,72.0,rule_suricata,Port observed in SOC-SMB Internal SMB Share Enumeration (IPC$)
+151.101.1.69,ip,c2_beaconing,67.5,ml_beaconing,Destination IP in ML Threat Consultant: C2 Beaconing Detected (10.0.10.20 -> 151.101.1.69)

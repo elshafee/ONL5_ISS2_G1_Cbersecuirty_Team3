@@ -1,0 +1,35 @@
+flowchart TB
+    subgraph L0["DFD Level 0 — Context Diagram"]
+        direction LR
+        SOC["SOC Analyst /<br/>Incident Responder"] -->|"PCAP / Zeek Logs<br/>& Validation Verdict"| SYS(("SOC Threat<br/>Consultant System"))
+        SYS -->|"Prioritized Alerts, SHAP Reasons,<br/>MITRE ATT&CK, IOCs & Report"| SOC
+        LLM[("Local Ollama LLM<br/>(127.0.0.1:11434)")] <-->|"Verified JSON Evidence /<br/>Draft Analyst Summary"| SYS
+    end
+
+    subgraph L1["DFD Level 1 — Internal Processing Flows"]
+        direction LR
+        P1["1.0 Ingest PCAP<br/>& Zeek Logs"]
+        P2["2.0 Evaluate Suricata<br/>& Sigma Rules"]
+        P3["3.0 Extract Flow,<br/>Byte & DNS Features"]
+        P4["4.0 Score Threats<br/>(ML + SHAP)"]
+        P5["5.0 Map MITRE ATT&CK<br/>& Compare ML vs Rules"]
+        P6["6.0 Draft AI Summary<br/>& Record Human Sign-off"]
+        P7["7.0 Export IOCs &<br/>SOC Final Report"]
+
+        D1[("D1: Normalized<br/>Traffic Bundle")]
+        D2[("D2: Suricata / Sigma<br/>Rule Store")]
+        D3[("D3: Stored AI<br/>Prompt Library")]
+        D4[("D4: Threat Report &<br/>IOC Artifacts")]
+
+        P1 --> D1
+        D1 --> P2
+        D2 --> P2
+        D1 --> P3
+        P3 --> P4
+        P2 --> P5
+        P4 --> P5
+        P5 --> P6
+        D3 --> P6
+        P6 --> P7
+        P7 --> D4
+    end

@@ -1,0 +1,106 @@
+title: Nmap Network Reconnaissance & Port Scan
+id: 1a2b3c4d-0001-4000-8000-000000000001
+status: experimental
+description: Detects rapid multi-port connection attempts indicative of Nmap scanning.
+author: ONL5_ISS2_G1_Cbersecuirty_Team3
+date: 2026-10-25
+logsource:
+  category: network_connection
+  product: zeek
+detection:
+  selection:
+    proto: tcp
+    conn_state:
+      - S0
+      - REJ
+  timeframe: 10s
+  condition: selection | count(id.resp_p) by id.orig_h > 15
+level: medium
+tags:
+  - attack.reconnaissance
+  - attack.t1595
+  - attack.discovery
+  - attack.t1046
+---
+title: Periodic HTTP C2 Beaconing
+id: 1a2b3c4d-0001-4000-8000-000000000002
+status: experimental
+description: Detects regular periodic outbound HTTP/HTTPS callbacks with low interval jitter.
+author: ONL5_ISS2_G1_Cbersecuirty_Team3
+date: 2026-11-02
+logsource:
+  category: network_connection
+  product: zeek
+detection:
+  selection:
+    service:
+      - http
+      - ssl
+  condition: selection and beacon_cv < 0.25 and callback_count >= 5
+level: high
+tags:
+  - attack.command_and_control
+  - attack.t1071.001
+---
+title: DGA Domain & DNS Tunneling Activity
+id: 1a2b3c4d-0001-4000-8000-000000000003
+status: experimental
+description: Detects high-entropy or unusually long DNS query labels indicative of DGA or DNS tunneling.
+author: ONL5_ISS2_G1_Cbersecuirty_Team3
+date: 2026-11-02
+logsource:
+  category: dns
+  product: zeek
+detection:
+  selection:
+    qtype_name:
+      - A
+      - TXT
+      - CNAME
+  condition: selection and (shannon_entropy > 3.6 or label_length > 24)
+level: high
+tags:
+  - attack.command_and_control
+  - attack.t1568.002
+  - attack.t1071.004
+---
+title: Anomalous Outbound Data Exfiltration
+id: 1a2b3c4d-0001-4000-8000-000000000004
+status: experimental
+description: Detects large asymmetric outbound transfers to external destinations.
+author: ONL5_ISS2_G1_Cbersecuirty_Team3
+date: 2026-11-04
+logsource:
+  category: network_connection
+  product: zeek
+detection:
+  selection:
+    proto: tcp
+  condition: selection and orig_bytes > 500000 and outbound_ratio > 0.85
+level: critical
+tags:
+  - attack.exfiltration
+  - attack.t1041
+  - attack.t1048
+---
+title: HTTP Web Shell Command Execution
+id: 1a2b3c4d-0001-4000-8000-000000000005
+status: experimental
+description: Detects HTTP requests containing shell command execution parameters or web shell URIs.
+author: ONL5_ISS2_G1_Cbersecuirty_Team3
+date: 2026-11-04
+logsource:
+  category: http
+  product: zeek
+detection:
+  selection:
+    uri|contains:
+      - cmd=
+      - shell.php
+      - exec=
+      - whoami
+  condition: selection
+level: critical
+tags:
+  - attack.persistence
+  - attack.t1505.003

@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DEPI Cybersecurity Graduation Project Infographic</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 2560px;
+    height: 1440px;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #F4F7FB;
+    color: #0F172A;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .slide {
+    position: relative;
+    width: 2560px;
+    height: 1440px;
+    padding: 28px 44px 26px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+      radial-gradient(circle at 12% 14%, rgba(6, 182, 212, 0.11) 0%, transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(109, 40, 217, 0.10) 0%, transparent 34%),
+      radial-gradient(circle at 75% 88%, rgba(29, 78, 216, 0.08) 0%, transparent 40%),
+      linear-gradient(135deg, #F8FAFC 0%, #EEF4FC 52%, #F3F2FC 100%);
+  }
+
+  /* Subtle engineering dot grid */
+  .slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(15, 43, 91, 0.07) 1.2px, transparent 1.2px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+
+  .layer { position: relative; z-index: 1; }
+
+  /* HEADER: ~8% of 1440px = ~115px */
+  .header {
+    height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(15, 43, 91, 0.10);
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(15, 43, 91, 0.06);
+  }
+
+  .depi-brand {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .depi-mark {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0F2B5B 0%, #1D4ED8 55%, #06B6D4 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    box-shadow: 0 6px 18px rgba(29, 78, 216, 0.28);
+  }
+
+  .depi-text-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .depi-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0F2B5B;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+  }
+
+  .depi-sub {
+    font-size: 15px;
+    font-weight: 600;
+    color: #475569;
+    letter-spacing: 0.01em;
+  }
+
+  .header-divider {
+    width: 2px;
+    height: 54px;
+    background: linear-gradient(180deg, transparent, rgba(15, 43, 91, 0.2), transparent);
+    margin: 0 8px;
+  }
+
+  .track-pill {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .track-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    color: #6D28D9;
+  }
+
+  .track-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0F172A;
+  }
+
+  .project-header-title {
+    text-align: right;
+    max-width: 1380px;
+  }
+
+  .project-header-title h1 {
+    font-size: 31px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #0F2B5B 0%, #1D4ED8 48%, #6D28D9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+  }
+
+  .project-header-title p {
+    font-size: 16px;
+    font-weight: 500;
+    color: #475569;
+    margin-top: 4px;
+  }
+
+  /* CARD BASE */
+  .card {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(15, 43, 91, 0.10);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(15, 43, 91, 0.05);
+    padding: 18px 22px;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 12px;
+  }
+
+  .icon-box {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .ic-blue { background: rgba(29, 78, 216, 0.10); color: #1D4ED8; }
+  .ic-purple { background: rgba(109, 40, 217, 0.10); color: #6D28D9; }
+  .ic-cyan { background: rgba(6, 182, 212, 0.12); color: #0891B2; }
+  .ic-orange { background: rgba(249, 115, 22, 0.12); color: #EA580C; }
+  .ic-green { background: rgba(16, 185, 129, 0.12); color: #059669; }
+
+  .card-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0F2B5B;
+    letter-spacing: -0.01em;
+  }
+
+  .card-tag {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .tag-blue { background: #EFF6FF; color: #1D4ED8; }
+  .tag-orange { background: #FFF7ED; color: #EA580C; }
+  .tag-purple { background: #F5F3FF; color: #6D28D9; }
+  .tag-cyan { background: #ECFEFF; color: #0891B2; }
+  .tag-green { background: #ECFDF5; color: #059669; }
+
+  /* ROW 1: LEFT-TO-RIGHT ROADMAP (Problem -> Solution -> Target Users -> Core Features) */
+  .roadmap-row {
+    display: grid;
+    grid-template-columns: 1fr 34px 1fr 34px 0.9fr 34px 1.25fr;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .arrow-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #06B6D4;
+  }
+
+  .bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bullet-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: #1E293B;
+    line-height: 1.32;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .dot-orange { background: #F97316; }
+  .dot-blue { background: #1D4ED8; }
+  .dot-cyan { background: #06B6D4; }
+  .dot-purple { background: #6D28D9; }
+  .dot-green { background: #10B981; }
+
+  .kpi-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .kpi-chip {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: #F1F5F9;
+    border: 1px solid #E2E8F0;
+    color: #0F2B5B;
+  }
+
+  /* ROW 2: SYSTEM ARCHITECTURE (Left 64%) + AI/ML CONSULTANT (Right 36%) */
+  .middle-row {
+    display: grid;
+    grid-template-columns: 1.68fr 1fr;
+    gap: 20px;
+  }
+
+  .arch-flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px 26px;
+    position: relative;
+    margin-top: 4px;
+  }
+
+  .arch-node {
+    position: relative;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    border: 1.5px solid rgba(29, 78, 216, 0.16);
+    border-radius: 14px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    box-shadow: 0 4px 12px rgba(15, 43, 91, 0.04);
+  }
+
+  .arch-node.accent-purple { border-color: rgba(109, 40, 217, 0.28); background: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%); }
+  .arch-node.accent-cyan { border-color: rgba(6, 182, 212, 0.35); background: linear-gradient(180deg, #FFFFFF 0%, #ECFEFF 100%); }
+  .arch-node.accent-orange { border-color: rgba(249, 115, 22, 0.35); background: linear-gradient(180deg, #FFFFFF 0%, #FFF7ED 100%); }
+  .arch-node.accent-green { border-color: rgba(16, 185, 129, 0.35); background: linear-gradient(180deg, #FFFFFF 0%, #ECFDF5 100%); }
+
+  .arch-step {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748B;
+  }
+
+  .arch-name {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #0F172A;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .arch-desc {
+    font-size: 13.5px;
+    color: #475569;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .arch-arrow-right::after {
+    content: "→";
+    position: absolute;
+    right: -21px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    font-weight: 800;
+    color: #06B6D4;
+  }
+
+  .arch-connector-bar {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1D4ED8;
+    background: rgba(29, 78, 216, 0.06);
+    border-radius: 999px;
+    padding: 5px 14px;
+  }
+
+  /* AI COMPONENTS PANEL */
+  .ai-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+  }
+
+  .ai-box {
+    border-radius: 13px;
+    padding: 12px 14px;
+    background: linear-gradient(135deg, rgba(109, 40, 217, 0.06) 0%, rgba(6, 182, 212, 0.06) 100%);
+    border: 1px solid rgba(109, 40, 217, 0.18);
+  }
+
+  .ai-box-wide {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, rgba(15, 43, 91, 0.05) 0%, rgba(16, 185, 129, 0.08) 100%);
+    border-color: rgba(16, 185, 129, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .ai-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #0F2B5B;
+    margin-bottom: 4px;
+  }
+
+  .ai-meta {
+    font-size: 13.5px;
+    color: #334155;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .metric-badge {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #6D28D9;
+    border: 1px solid rgba(109, 40, 217, 0.22);
+  }
+
+  /* ROW 3: TECH STACK + TIMELINE */
+  .row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 20px;
+  }
+
+  .badges-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .tech-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 43, 91, 0.13);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0F2B5B;
+    box-shadow: 0 2px 6px rgba(15, 43, 91, 0.04);
+  }
+
+  .tech-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  /* COMPACT TIMELINE */
+  .timeline-track {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    position: relative;
+    padding-top: 10px;
+  }
+
+  .timeline-track::before {
+    content: "";
+    position: absolute;
+    top: 25px;
+    left: 24px;
+    right: 24px;
+    height: 3px;
+    background: linear-gradient(90deg, #1D4ED8, #06B6D4, #6D28D9, #10B981);
+    border-radius: 3px;
+    z-index: 0;
+  }
+
+  .t-step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+  }
+
+  .t-node {
+    min-width: 32px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 3px solid #1D4ED8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #0F2B5B;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(29, 78, 216, 0.18);
+  }
+
+  .t-node.milestone { border-color: #6D28D9; background: #F5F3FF; color: #6D28D9; }
+  .t-node.final { border-color: #10B981; background: #ECFDF5; color: #059669; }
+
+  .t-date {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0891B2;
+  }
+
+  .t-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1E293B;
+    line-height: 1.2;
+  }
+
+  /* BOTTOM: PROJECT OUTCOMES */
+  .outcomes-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 26px;
+    border-radius: 18px;
+    background: linear-gradient(90deg, #0F2B5B 0%, #1E3A8A 55%, #312E81 100%);
+    color: #FFFFFF;
+    box-shadow: 0 10px 28px rgba(15, 43, 91, 0.18);
+  }
+
+  .outcomes-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 22px;
+    border-right: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .outcomes-heading h3 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .outcomes-heading span {
+    display: block;
+    font-size: 12.5px;
+    color: #93C5FD;
+    font-weight: 600;
+  }
+
+  .outcomes-items {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    padding-left: 22px;
+    gap: 14px;
+  }
+
+  .outcome-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 8px 15px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #F8FAFC;
+    white-space: nowrap;
+  }
+
+  .check-icon {
+    color: #34D399;
+    font-weight: 900;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <!-- TOP HEADER (~8% height) -->
+  <header class="header layer">
+    <div class="depi-brand">
+      <div class="depi-mark">DEPI</div>
+      <div class="depi-text-group">
+        <div class="depi-title">DEPI</div>
+        <div class="depi-sub">Digital Egypt Pioneers Initiative</div>
+      </div>
+      <div class="header-divider"></div>
+      <div class="track-pill">
+        <span class="track-label">Track</span>
+        <span class="track-value">Cybersecurity</span>
+      </div>
+    </div>
+
+    <div class="project-header-title">
+      <h1>Network Traffic Analysis &amp; C2/Exfiltration Detection for SOC, with an ML Threat Consultant</h1>
+      <p>Team ONL5_ISS2_G1_Cbersecuirty_Team3 &nbsp;•&nbsp; Offline PCAP &amp; Zeek/Suricata Intelligence + Explainable ML (SHAP) + Human-Validated Local Ollama Triage</p>
+    </div>
+  </header>
+
+  <!-- ROW 1: LEFT-TO-RIGHT ROADMAP -->
+  <section class="roadmap-row layer">
+    <!-- Problem -->
+    <div class="card">
+      <div class="card-head">
+        <div class="icon-box ic-orange">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+        </div>
+        <h2 class="card-title">Business Problem</h2>
+        <span class="card-tag tag-orange">Challenge</span>
+      </div>
+      <ul class="bullet-list">
+        <li><span class="dot dot-orange"></span><span><strong>Alert Fatigue:</strong> Thousands of daily SOC alerts hide real intrusions</span></li>
+        <li><span class="dot dot-orange"></span><span><strong>Stealth Threats:</strong> C2 beaconing, DGA, DNS tunneling &amp; exfiltration</span></li>
+        <li><span class="dot dot-orange"></span><span><strong>Trust Gap:</strong> Opaque ML scores &amp; hallucinating LLMs</span></li>
+      </ul>
+    </div>
+
+    <div class="arrow-col">
+      <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+    </div>
+
+    <!-- Solution -->
+    <div class="card">
+      <div class="card-head">
+        <div class="icon-box ic-blue">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h2 class="card-title">Proposed Solution</h2>
+        <span class="card-tag tag-blue">Hybrid SOC</span>
+      </div>
+      <ul class="bullet-list">
+        <li><span class="dot dot-blue"></span><span><strong>Offline PCAP Engine:</strong> Wireshark, Zeek &amp; Suricata correlation</span></li>
+        <li><span class="dot dot-blue"></span><span><strong>ML Threat Consultant:</strong> Scores threats + SHAP top reasons</span></li>
+        <li><span class="dot dot-blue"></span><span><strong>Local AI Triage:</strong> Ollama drafts validated 100% by analysts</span></li>
+      </ul>
+    </div>
+
+    <div class="arrow-col">
+      <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+    </div>
+
+    <!-- Target Users -->
+    <div class="card">
+      <div class="card-head">
+        <div class="icon-box ic-purple">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h2 class="card-title">Target Users</h2>
+        <span class="card-tag tag-purple">Stakeholders</span>
+      </div>
+      <ul class="bullet-list">
+        <li><span class="dot dot-purple"></span><span><strong>SOC Analysts:</strong> Prioritized alerts &amp; reasons</span></li>
+        <li><span class="dot dot-purple"></span><span><strong>Incident Responders:</strong> IOCs &amp; timelines</span></li>
+        <li><span class="dot dot-purple"></span><span><strong>Detection Engineers:</strong> Suricata/Sigma rules</span></li>
+        <li><span class="dot dot-purple"></span><span><strong>SOC Managers:</strong> Executive summaries &amp; KPIs</span></li>
+      </ul>
+    </div>
+
+    <div class="arrow-col">
+      <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+    </div>
+
+    <!-- Core Features -->
+    <div class="card">
+      <div class="card-head">
+        <div class="icon-box ic-cyan">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
+        </div>
+        <h2 class="card-title">Core Features &amp; KPIs</h2>
+        <span class="card-tag tag-cyan">FR1 – FR14</span>
+      </div>
+      <ul class="bullet-list">
+        <li><span class="dot dot-cyan"></span><span><strong>6-Protocol Baseline:</strong> HTTP, DNS, SMB, TLS, SSH, RDP</span></li>
+        <li><span class="dot dot-cyan"></span><span><strong>5 Attack Scenarios:</strong> Scan, C2, DGA/DNS Tunnel, Exfil, Web Shell</span></li>
+        <li><span class="dot dot-cyan"></span><span><strong>100% MITRE ATT&amp;CK:</strong> Recon, Discovery, C2 &amp; Exfiltration</span></li>
+      </ul>
+      <div class="kpi-chip-row">
+        <span class="kpi-chip">PCAP &lt; 5 min</span>
+        <span class="kpi-chip">≥ 5 Rules</span>
+        <span class="kpi-chip">FPR &lt; 10%</span>
+        <span class="kpi-chip">CSV/JSON IOCs</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROW 2: SYSTEM ARCHITECTURE + AI COMPONENTS -->
+  <section class="middle-row layer">
+    <!-- Actual Architecture from PDF -->
+    <div class="card">
+      <div class="card-head">
+        <div class="icon-box ic-blue">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        </div>
+        <h2 class="card-title">System Architecture &amp; Pipeline Flow</h2>
+        <span class="card-tag tag-blue">Offline Isolated Lab</span>
+      </div>
+
+      <div class="arch-flow">
+        <!-- Top row: steps 1-4 -->
+        <div class="arch-node arch-arrow-right">
+          <span class="arch-step">01 • Input Data</span>
+          <div class="arch-name">PCAP &amp; Lab Traffic</div>
+          <div class="arch-desc">MTA, CTU-13, CICIDS2017 &amp; Nmap Lab PCAPs</div>
+        </div>
+
+        <div class="arch-node accent-cyan arch-arrow-right">
+          <span class="arch-step">02 • Telemetry &amp; Rules</span>
+          <div class="arch-name">Zeek &amp; Suricata</div>
+          <div class="arch-desc">Protocol logs + SID/Sigma signature alerts</div>
+        </div>
+
+        <div class="arch-node arch-arrow-right">
+          <span class="arch-step">03 • Engineering</span>
+          <div class="arch-name">Feature Pipeline</div>
+          <div class="arch-desc">Interval CV, byte ratios, domain entropy</div>
+        </div>
+
+        <div class="arch-node accent-purple">
+          <span class="arch-step">04 • Scoring</span>
+          <div class="arch-name">ML + SHAP Layer</div>
+          <div class="arch-desc">Beaconing, DGA/DNS, Exfil + top drivers</div>
+        </div>
+
+        <div class="arch-connector-bar">
+          <span>▼&nbsp; Enriched Alerts &amp; Feature Attributions Feed Intelligence, Local LLM &amp; Human Gate &nbsp;▼</span>
+        </div>
+
+        <!-- Bottom row: steps 5-8 -->
+        <div class="arch-node accent-cyan arch-arrow-right">
+          <span class="arch-step">05 • Threat Intel</span>
+          <div class="arch-name">MITRE &amp; Comparison</div>
+          <div class="arch-desc">ATT&amp;CK mapping + ML vs. Rule metrics</div>
+        </div>
+
+        <div class="arch-node accent-purple arch-arrow-right">
+          <span class="arch-step">06 • Local LLM</span>
+          <div class="arch-name">Ollama Summarizer</div>
+          <div class="arch-desc">Stored prompts draft IOC &amp; triage briefs</div>
+        </div>
+
+        <div class="arch-node accent-orange arch-arrow-right">
+          <span class="arch-step">07 • Governance</span>
+          <div class="arch-name">Human Validation</div>
+          <div class="arch-desc">100% analyst review &amp; AI accuracy tracking</div>
+        </div>
+
+        <div class="arch-node accent-green">
+          <span class="arch-step">08 • Reporting</span>
+          <div class="arch-name">SOC Deliverables</div>
+          <div class="arch-desc">IOC CSV/JSON, Threat Report, Streamlit UI</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI & ML Components -->
+    <div class="card">
+      <div class="card-head">
+        <div class="icon-box ic-purple">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a4 4 0 00-4 4v1a3 3 0 00-3 3v2a3 3 0 002 2.83V17a3 3 0 003 3h4a3 3 0 003-3v-2.17A3 3 0 0019 12v-2a3 3 0 00-3-3V6a4 4 0 00-4-4z"/></svg>
+        </div>
+        <h2 class="card-title">ML Threat Consultant &amp; AI Modules</h2>
+        <span class="card-tag tag-purple">Explainable AI</span>
+      </div>
+
+      <div class="ai-grid">
+        <div class="ai-box">
+          <div class="ai-title">C2 Beaconing Detector</div>
+          <div class="ai-meta">Connection interval CV, jitter stats &amp; anomaly scoring</div>
+          <span class="metric-badge">Recall ≥ 85%</span>
+        </div>
+
+        <div class="ai-box">
+          <div class="ai-title">DGA &amp; DNS Tunneling</div>
+          <div class="ai-meta">Shannon entropy &amp; lexical RF trained on Tranco + DGA</div>
+          <span class="metric-badge">F1-Score ≥ 90%</span>
+        </div>
+
+        <div class="ai-box">
+          <div class="ai-title">Exfiltration Anomaly</div>
+          <div class="ai-meta">Outbound volume asymmetry &amp; Isolation Forest</div>
+          <span class="metric-badge">FPR &lt; 10%</span>
+        </div>
+
+        <div class="ai-box">
+          <div class="ai-title">SHAP Explainability</div>
+          <div class="ai-meta">Top contributing features attached to every ML alert</div>
+          <span class="metric-badge">Zero Black-Box</span>
+        </div>
+
+        <div class="ai-box ai-box-wide">
+          <div>
+            <div class="ai-title">Local Ollama LLM + Mandatory Human-in-the-Loop Validation</div>
+            <div class="ai-meta">100% offline inference (no traffic leaves lab) → drafts summaries → analyst validates &amp; measures AI accuracy</div>
+          </div>
+          <span class="card-tag tag-green" style="white-space:nowrap;">100% Validated</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROW 3: TECH STACK + COMPACT TIMELINE -->
+  <section class="row-3 layer">
+    <!-- Tech Stack (Explicitly in PDF only) -->
+    <div class="card">
+      <div class="card-head">
+        <div class="icon-box ic-cyan">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h2 class="card-title">Technology Stack</h2>
+        <span class="card-tag tag-cyan">Open-Source</span>
+      </div>
+      <div class="badges-wrap">
+        <span class="tech-badge"><span class="tech-dot" style="background:#1D4ED8"></span>Wireshark</span>
+        <span class="tech-badge"><span class="tech-dot" style="background:#0891B2"></span>Zeek</span>
+        <span class="tech-badge"><span class="tech-dot" style="background:#EA580C"></span>Suricata</span>
+        <span class="tech-badge"><span class="tech-dot" style="background:#0F2B5B"></span>Nmap (Lab)</span>
+        <span class="tech-badge"><span class="tech-dot" style="background:#2563EB"></span>Python</span>
+        <span class="tech-badge"><span class="tech-dot" style="background:#4F46E5"></span>pandas</span>
+        <span class="tech-badge"><span class="tech-dot" style="background:#F97316"></span>scikit-learn</span>
+        <span class="tech-badge"><span class="tech-dot" style="background:#7C3AED"></span>SHAP</span>
+        <span class="tech-badge"><span class="tech-dot" style="background:#0EA5E9"></span>matplotlib</span>
+        <span class="tech-badge"><span class="tech-dot" style="background:#10B981"></span>Ollama (Local LLM)</span>
+        <span class="tech-badge"><span class="tech-dot" style="background:#DC2626"></span>Streamlit (Optional)</span>
+        <span class="tech-badge"><span class="tech-dot" style="background:#1E293B"></span>Git / GitHub</span>
+        <span class="tech-badge"><span class="tech-dot" style="background:#6D28D9"></span>Kali / VirtualBox VM</span>
+      </div>
+    </div>
+
+    <!-- Development Timeline -->
+    <div class="card">
+      <div class="card-head">
+        <div class="icon-box ic-green">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h2 class="card-title">Development Timeline &amp; DEPI Milestones</h2>
+        <span class="card-tag tag-green">Oct – Dec 2026</span>
+      </div>
+
+      <div class="timeline-track">
+        <div class="t-step">
+          <div class="t-node">M1</div>
+          <div class="t-date">17–19 Oct</div>
+          <div class="t-label">Planning &amp; Requirements</div>
+        </div>
+        <div class="t-step">
+          <div class="t-node">M2</div>
+          <div class="t-date">19–25 Oct</div>
+          <div class="t-label">Wk 1: Lab &amp; Baseline PCAP</div>
+        </div>
+        <div class="t-step">
+          <div class="t-node">M3</div>
+          <div class="t-date">26 Oct–1 Nov</div>
+          <div class="t-label">Wk 2: Zeek / Suricata &amp; IOCs</div>
+        </div>
+        <div class="t-step">
+          <div class="t-node milestone">M4</div>
+          <div class="t-date">2–6 Nov</div>
+          <div class="t-label">Wk 3: C2/Exfil &amp; Design Docs</div>
+        </div>
+        <div class="t-step">
+          <div class="t-node milestone">M5</div>
+          <div class="t-date">7–15 Nov</div>
+          <div class="t-label">ML Consultant &amp; SHAP</div>
+        </div>
+        <div class="t-step">
+          <div class="t-node milestone">M6</div>
+          <div class="t-date">16–22 Nov</div>
+          <div class="t-label">Wk 4: Ollama &amp; Rules</div>
+        </div>
+        <div class="t-step">
+          <div class="t-node final">M7–M8</div>
+          <div class="t-date">23 Nov–4 Dec</div>
+          <div class="t-label">Testing, GitHub &amp; Final Slides</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM: PROJECT OUTCOMES -->
+  <footer class="outcomes-bar layer">
+    <div class="outcomes-heading">
+      <svg width="28" height="28" fill="none" stroke="#34D399" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <div>
+        <h3>Project Outcomes</h3>
+        <span>Verified DEPI Deliverables</span>
+      </div>
+    </div>
+    <div class="outcomes-items">
+      <div class="outcome-pill"><span class="check-icon">✔</span> Annotated PCAPs &amp; Baseline</div>
+      <div class="outcome-pill"><span class="check-icon">✔</span> IOC List &amp; ATT&amp;CK Mapping</div>
+      <div class="outcome-pill"><span class="check-icon">✔</span> Suricata &amp; Sigma Rules</div>
+      <div class="outcome-pill"><span class="check-icon">✔</span> Explainable ML Pipeline</div>
+      <div class="outcome-pill"><span class="check-icon">✔</span> AI Prompt Library &amp; Metrics</div>
+      <div class="outcome-pill"><span class="check-icon">✔</span> Threat Report &amp; GitHub Repo</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+flowchart TD
+    Start(["Start: Analyst Supplies PCAP / Zeek Logs"]) --> Check{"Valid Non-Empty<br/>Input?"}
+    Check -- "No" --> ErrLog["Log Parse Error Safely<br/>& Exit Without Crashing"] --> EndNode(["End"])
+    Check -- "Yes" --> Ingest["Parse Protocols<br/>(HTTP, DNS, SMB, TLS, SSH, RDP)"]
+    Ingest --> ParallelSplit
+
+    subgraph ParallelSplit["Parallel Detection Paths"]
+        direction LR
+        RulePath["Run Suricata & Sigma Rules<br/>(Scan, C2 URI, DNS, Exfil, WebShell)"]
+        MLPath["Extract Features & Run ML Models<br/>(Beaconing, DGA/DNS, Exfiltration)"] --> Shap["Compute SHAP Top Contributors"]
+    end
+
+    RulePath --> Merge["Merge, Rank by Risk Score &<br/>Map 100% to MITRE ATT&CK"]
+    Shap --> Merge
+    Merge --> Compare["Compute ML vs. Rule Metrics<br/>& Extract Deduplicated IOCs"]
+    Compare --> Ollama["Generate Draft Summary via Local Ollama<br/>(Tag: PENDING_HUMAN_VALIDATION)"]
+    Ollama --> Review{"Human Analyst<br/>Validates Output?"}
+    Review -- "Approved" --> RecordApp["Mark APPROVED & Compute AI Accuracy"]
+    Review -- "Edited / Rejected" --> RecordEdit["Record Analyst Corrections & Notes"]
+    RecordApp --> Export["Export IOCs (CSV/JSON) &<br/>Final SOC Threat Report (MD/JSON)"]
+    RecordEdit --> Export
+    Export --> EndNode

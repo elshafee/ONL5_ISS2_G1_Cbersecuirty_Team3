@@ -1,0 +1,24 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Runtime artifacts & large local captures
+*.log
+zeek_out/
+suricata_out/
+models/*.joblib
+!pcaps/samples/*.pcap
+!reports/sample_*

@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    actor Analyst as SOC Analyst
+    participant CLI as CLI / Dashboard
+    participant Pipe as SocAnalysisPipeline
+    participant Ing as PcapAndZeekIngestor
+    participant Rule as SuricataRuleEngine
+    participant Feat as NetworkFeatureExtractor
+    participant ML as MlThreatConsultant
+    participant Mitre as MitreMapper
+    participant LLM as OllamaConsultant
+    participant Exp as FileReportExporter
+
+    Analyst->>CLI: Run analyze on PCAP
+    CLI->>Pipe: run(pcap_path, out_dir)
+    Pipe->>Ing: ingest(pcap_path)
+    Ing-->>Pipe: RawTrafficBundle
+    Pipe->>Rule: detect(traffic, pcap_path)
+    Rule-->>Pipe: Rule AlertFindings
+    Pipe->>Feat: extract(traffic)
+    Feat-->>Pipe: Engineered Features
+    Pipe->>ML: predict_and_explain(features)
+    ML-->>Pipe: ML AlertFindings with SHAP
+    Pipe->>Mitre: enrich_findings(findings)
+    Mitre-->>Pipe: ATT&CK Mapped Findings
+    Pipe->>LLM: summarize_findings(findings, iocs)
+    Note over LLM: Runs locally with offline fallback
+    LLM-->>Pipe: AiSummaries (Pending Human Validation)
+    Pipe->>Exp: export(ThreatReport, out_dir)
+    Exp-->>CLI: IOCs and Threat Report files
+    CLI-->>Analyst: Display results for review
+    Analyst->>CLI: validate summary status and notes

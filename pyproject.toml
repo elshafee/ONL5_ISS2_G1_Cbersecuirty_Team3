@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soc-threat-consultant"
+version = "1.0.0"
+description = "Network Traffic Analysis & C2/Exfiltration Detection for SOC with an ML Threat Consultant (DEPI Graduation Project)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "shap>=0.46",
+    "matplotlib>=3.9",
+    "PyYAML>=6.0",
+    "requests>=2.32",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.40"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+soc-consultant = "soc_threat_consultant.presentation.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
