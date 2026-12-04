@@ -13,12 +13,15 @@
   }
 
   html, body {
-    width: 2560px;
-    height: 1440px;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background: #F4F7FB;
+    background: #E8EEF6;
     color: #0F172A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -26,6 +29,8 @@
     position: relative;
     width: 2560px;
     height: 1440px;
+    flex-shrink: 0;
+    transform-origin: center center;
     padding: 28px 44px 26px 44px;
     display: flex;
     flex-direction: column;
@@ -35,6 +40,12 @@
       radial-gradient(circle at 88% 12%, rgba(109, 40, 217, 0.10) 0%, transparent 34%),
       radial-gradient(circle at 75% 88%, rgba(29, 78, 216, 0.08) 0%, transparent 40%),
       linear-gradient(135deg, #F8FAFC 0%, #EEF4FC 52%, #F3F2FC 100%);
+    box-shadow: 0 24px 60px rgba(15, 43, 91, 0.16);
+  }
+
+  @media print {
+    @page { size: 2560px 1440px; margin: 0; }
+    .slide { transform: none !important; box-shadow: none; }
   }
 
   /* Subtle engineering dot grid */
@@ -443,24 +454,25 @@
     grid-template-columns: repeat(7, 1fr);
     gap: 10px;
     position: relative;
+    isolation: isolate;
     padding-top: 10px;
   }
 
   .timeline-track::before {
     content: "";
     position: absolute;
-    top: 25px;
-    left: 24px;
-    right: 24px;
+    top: 24px;
+    left: 48px;
+    right: 48px;
     height: 3px;
     background: linear-gradient(90deg, #1D4ED8, #06B6D4, #6D28D9, #10B981);
     border-radius: 3px;
-    z-index: 0;
+    z-index: -1;
   }
 
   .t-step {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -469,9 +481,11 @@
   }
 
   .t-node {
+    position: relative;
+    z-index: 3;
     min-width: 32px;
     height: 30px;
-    padding: 0 8px;
+    padding: 0 9px;
     border-radius: 999px;
     background: #FFFFFF;
     border: 3px solid #1D4ED8;
@@ -565,7 +579,7 @@
 </style>
 </head>
 <body>
-<div class="slide">
+<div class="slide" id="slide">
 
   <!-- TOP HEADER (~8% height) -->
   <header class="header layer">
@@ -887,5 +901,15 @@
   </footer>
 
 </div>
+<script>
+  function fitSlide() {
+    const slide = document.getElementById('slide');
+    const scale = Math.min(window.innerWidth / 2560, window.innerHeight / 1440);
+    slide.style.transform = `scale(${scale})`;
+  }
+  window.addEventListener('resize', fitSlide);
+  window.addEventListener('DOMContentLoaded', fitSlide);
+  fitSlide();
+</script>
 </body>
 </html>
